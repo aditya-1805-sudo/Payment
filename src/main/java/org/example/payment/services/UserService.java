@@ -37,7 +37,7 @@ public class UserService {
         if(tr.isPresent()){
             return tr.get();
         }
-        User user=userRepository.getUserById(transaction.getFromUser().getId())
+        User user=userRepository.getByIdForUpdate(transaction.getFromUser().getId())
                 .orElseThrow(()->new EntityNotFoundException("User not found:"+transaction.getFromUser().getId()));
         BigDecimal currenBalance=user.getBalance();
         TransactionType transactionType=transaction.getTransactionType();
